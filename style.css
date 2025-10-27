@@ -1,0 +1,71 @@
+/* Configuración global para que los bordes no afecten el tamaño */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f0f0f0;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+button {
+    font-size: 1rem;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: white;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* * Paso 2: Contenedor de la cuadrícula
+ * Usamos Flexbox para que los divs aparezcan como una cuadrícula.
+ * 'flex-wrap: wrap' es la clave para que los divs
+ * pasen a la siguiente línea.
+ */
+#grid-container {
+    /* Usamos el tamaño sugerido de 960px (Paso 4) */
+    width: 960px;
+    height: 960px;
+    display: flex;
+    flex-wrap: wrap; /* Esto hace que los 'divs' formen una cuadrícula */
+    border: 2px solid #333;
+    background-color: #ffffff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* * Estilo para cada 'div' (cuadrado) de la cuadrícula.
+ * El tamaño (width/height) será establecido por JavaScript.
+ */
+.grid-square {
+    /* * Paso 2: Cuidado con los bordes.
+     * 'box-sizing: border-box' (definido arriba) asegura que
+     * el borde se incluya en el tamaño total, no que se añada.
+     */
+    border: 1px solid #eee; 
+}
+
+/* * Paso 3: Efecto 'hover'
+ * Esta clase se añadirá con JavaScript
+ * cuando el ratón pase por encima.
+ */
+.hovered {
+    background-color: #333333;
+}
